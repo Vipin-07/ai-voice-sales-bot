@@ -2,5 +2,12 @@
   "name": "ai-voice-sales-bot",
   "version": "1.0.0",
   "type": "module",
-  "scripts": { "start": "node server.js" }
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "description": "Browser-based bilingual sales conversation prototype",
+  "engines": {
+    "node": ">=20"
+  }
 }

@@ -1,3 +1,25 @@
+export function demoResponse(prompt) {
+  const hindi = /(?:in Hindi|ONLY in Hindi)/i.test(prompt);
+  if (prompt.startsWith("Analyze this sales call transcript")) {
+    return {
+      summary: hindi ? "यह एक अभ्यास बातचीत है। परिणाम केवल प्रदर्शन के लिए हैं।" : "This was a simulated practice conversation. Review the transcript for the messages entered during the demo.",
+      score: 0, sentiment: "Neutral", requirements: [], objections: [],
+      next: [hindi ? "बातचीत की समीक्षा करें" : "Review the transcript"], status: "Follow-up Required"
+    };
+  }
+  const replies = hindi ? [
+    "नमस्ते! मैं आरिया का डेमो हूँ। आप अपने काम में किस समस्या को हल करना चाहते हैं?",
+    "धन्यवाद। कौन सी सुविधा आपके लिए सबसे महत्वपूर्ण है?",
+    "यह केवल एक प्रदर्शन है। क्या आप एक नमूना डेमो देखना चाहेंगे?"
+  ] : [
+    "Hello! I'm Aria in demo mode. What challenge would you like to solve?",
+    "Thanks for sharing. Which feature matters most for your workflow?",
+    "This is a simulated conversation. Would you like to explore a sample demo?"
+  ];
+  const turns = (prompt.match(/\nCustomer:/g) || []).length;
+  return { reply: replies[Math.min(turns, 2)], sentiment: "Neutral", interest: 0, stage: turns === 0 ? "Discovery" : "Pitch", tag: "Scripted demo" };
+}
+
 // Vercel serverless function: keeps your API key on the server.
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
@@ -8,10 +30,8 @@ export default async function handler(req, res) {
   }
 
   const apiKey = process.env.GROQ_API_KEY?.trim();
-  if (!apiKey) {
-    return res.status(500).json({
-      error: "GROQ_API_KEY is missing. Locally, add it to .env and restart npm start. On Vercel, add it in Project Settings > Environment Variables and redeploy.",
-    });
+  if (!apiKey || apiKey === "your_groq_api_key") {
+    return res.status(200).json({ text: JSON.stringify(demoResponse(prompt)), demo: true });
   }
 
   const controller = new AbortController();
@@ -49,8 +69,7 @@ export default async function handler(req, res) {
   }
 
   if (!response.ok) {
-    const message = result.error?.message || "The AI provider rejected the request.";
-    return res.status(502).json({ error: `Groq API error (${response.status}): ${message}` });
+    return res.status(502).json({ error: `The AI provider rejected the request (HTTP ${response.status}). Check the configured model and API key.` });
   }
 
   const text = result.choices?.[0]?.message?.content;
