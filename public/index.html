@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aria · Voice Sales Assistant Demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎙%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css"></head>
+<body><div class="app">
+<aside class="side">
+ <div class="brand"><div class="logo">🎙</div><span><b>AI Voice Sales Bot</b><small>Talk · Engage · Sell</small></span></div>
+ <button class="nav on" data-v="Live">📞 Live Call</button><button class="nav" data-v="Hist">🕘 Call History</button><button class="nav" data-v="An">📊 Sales Analytics</button><button class="nav" data-v="Set">⚙️ Product Setup</button>
+ <div class="promo"><b>AI That Sells For You</b>Smart conversations in Hindi and English, recorded and summarized automatically.</div>
+</aside>
+<div class="main">
+ <div class="top"><input type="text" id="q" placeholder="Search calls, summaries, transcripts…"><span class="online">● Online</span><div class="user"><div class="av">V</div><div><b>Vipin Bhardwaj</b><div class="mut" style="font-size:11px">Admin</div></div></div></div>
+
+ <section id="vLive" class="live" data-s="idle">
+  <div class="col">
+   <div class="card">
+    <div class="callhead"><div><span class="pill ptag" id="live">● Live Call</span><h2 id="ptitle">Product Sales Call</h2><div class="mut" id="sub"></div></div><div style="text-align:right"><div class="timer" id="timer">00:00:00</div><span class="pill" id="pill">Idle</span><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn" id="bStart" style="background:linear-gradient(135deg,#10c98f,#22e3a0)">📞 Start Call</button><button class="btn" id="bEnd" style="background:linear-gradient(135deg,#ff3b5c,#ff7a45)" disabled>📵 End Call</button></div></div></div>
+    <div class="stagebox">
+     <div class="steps" id="steps"></div>
+     <div class="center">
+      <div class="orbrow"><canvas id="wl" width="200" height="80"></canvas><div class="orb">🎧</div><canvas id="wr" width="200" height="80"></canvas></div>
+      <b style="font-size:16px">AI Voice Assistant</b><div><span class="pill ptag" id="lchip">Speaking in English</span></div>
+      <div class="bub" id="bub"><span class="mut">Press Start Call to begin. Aria will greet the customer.</span></div>
+      <div class="bub me hide" id="bme"></div>
+     </div>
+    </div>
+    <div class="dock">
+     <button class="d" id="bMute"><b>🎤</b>Mute</button><button class="d on" id="bSpk"><b>🔊</b>Speaker</button>
+     <button class="d big start" id="bGo"><b>📞</b>Start Call</button>
+     <button class="d" id="bHold"><b>⏸</b>Hold</button>
+    </div>
+    <div class="row" style="justify-content:center;align-items:center"><select id="lang" style="max-width:170px"><option value="en-IN|English">English</option><option value="hi-IN|Hindi">हिन्दी (Hindi)</option></select>
+     <label class="mut" style="display:flex;gap:7px;align-items:center;font-size:11.5px;max-width:330px"><input type="checkbox" id="cons">I consent to this call being recorded and transcribed.</label></div>
+    <div class="row" style="justify-content:center;align-items:center"><button class="btn" id="bMic">🎤 Enable Microphone</button><div style="width:120px"><div class="bar"><i id="micl"></i></div></div></div>
+    <div class="mut center" id="micst" style="margin-top:4px">Microphone is off. Click Enable Microphone and allow access.</div>
+    <div class="mut center" id="support" style="margin-top:6px"></div>
+    <p class="mut center" id="modeNotice" role="status">Checking demo mode…</p>
+    <p class="mut center">Browser simulation only. Use fictional customer details. Voice is optional; enable your microphone before starting. Recording is off by default. Conversation text goes to the configured AI service only in AI mode.</p>
+   </div>
+   <div class="card"><h3>Smart Sales Insights <span class="mut">AI or scripted demo signals, not verified buyer intent</span></h3>
+    <div class="ins">
+     <div class="tile"><div class="ring" id="eng"></div><div><small>Engagement</small><b id="engv">0%</b></div></div>
+     <div class="tile"><span style="font-size:26px">🔥</span><div><small>Interest Level</small><b id="intl">Low</b></div></div>
+     <div class="tile"><span style="font-size:26px">💬</span><div><small>Sentiment</small><b id="sent">Neutral</b></div></div>
+     <div class="tile"><span style="font-size:26px">🚀</span><div><small>Next Action</small><b id="nact">Greet</b></div></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="col">
+   <div class="card"><h3>Live Transcript <span class="pill" id="tl">English</span></h3>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="row"><input type="text" id="typed" placeholder="Type a reply if voice fails" disabled><button class="btn" id="send" disabled>Send</button></div></div>
+   <div class="card ctl"><h3>Call Controls</h3>
+    <label>Auto Record <input type="checkbox" class="sw" id="tRec"></label><label>AI Summary <input type="checkbox" class="sw" id="tSum" checked></label>
+    <label>Real-time Transcript <input type="checkbox" class="sw" id="tTr" checked></label><label>Smart Suggestions <input type="checkbox" class="sw" id="tSug" checked></label></div>
+  </div>
+
+  <div class="col">
+   <div class="card"><h3>Call Recording <span class="pill" id="recp">Not recording</span></h3><canvas id="wrec" width="300" height="60"></canvas><div id="recbox" class="mut">The recording appears here after the call.</div></div>
+   <div class="card" id="sumCard"><h3>AI Call Summary <span class="pill ptag" id="sentp">Neutral</span></h3>
+    <ul class="kp" id="kp"><li class="mut" style="list-style:none">Key points appear as the call goes on.</li></ul>
+    <div style="margin-top:10px"><div class="mut" style="font-size:11.5px">Lead quality</div><div class="bar"><i id="lq"></i></div><div class="mut" style="font-size:11.5px;margin-top:6px">Estimated interest <b id="ec" style="color:var(--tx)">0%</b></div></div>
+    <div id="result" class="hide" style="margin-top:12px"></div></div>
+   <div class="card" id="sugCard"><h3>Sales Radar</h3><div id="notes" class="mut" style="font-size:12px">Signals and objections show here.</div></div>
+   <div class="card"><h3>Call History <a class="mut" style="cursor:pointer" id="viewall">View All →</a></h3><div id="mini"></div></div>
+  </div>
+ </section>
+
+ <section id="vHist" class="hide"></section><section id="vAn" class="hide"></section>
+ <section id="vSet" class="hide"><div class="card" style="max-width:560px"><h3>Product Setup (any SaaS)</h3>
+  <label class="l" for="p_name">Product name</label><input type="text" id="p_name"><label class="l" for="p_pitch">What it is and key features</label><input type="text" id="p_pitch"><label class="l" for="p_price">Pricing and offers</label><input type="text" id="p_price"></div></section>
+</div></div>
+
+<script src="/assets/js/app.js" defer></script></body></html>
