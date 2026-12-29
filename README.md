@@ -107,3 +107,7 @@ Use Vercel or a Node-capable host. Set `GROQ_API_KEY` in the server environment 
 **Vipin Bhardwaj** · [GitHub](https://github.com/Vipin-07) · [LinkedIn](https://www.linkedin.com/in/vipin-bhardwaj-55a5a93a9/)
 
 Fork or download the code to run and customize your own independent copy.
+
+## License
+
+The original source code is licensed under the [MIT License](LICENSE) within the explicitly stated code-only scope. Branding, screenshots, datasets, model weights, media, third-party materials and other non-code content are excluded. Third-party components retain their own licenses.
