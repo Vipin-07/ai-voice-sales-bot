@@ -102,6 +102,14 @@ Use Vercel or a Node-capable host. Set `GROQ_API_KEY` in the server environment 
 - Browser recordings and call history stay on the current device; they are not a central CRM.
 - Intent scores are estimates or simulated values, not measured buyer behavior. The app does not contact real customers.
 
+## Contribute
+
+Try the bilingual demo with fictional content; report a reproducible browser, speech or accessibility issue.
+
+[Contribution guide](CONTRIBUTING.md) · [Open issues](https://github.com/Vipin-07/ai-voice-sales-bot/issues)
+
+If this project has been useful to you, consider starring it on GitHub. Feedback and thoughtful contributions are welcome.
+
 ## Developer
 
 **Vipin Bhardwaj** · [GitHub](https://github.com/Vipin-07) · [LinkedIn](https://www.linkedin.com/in/vipin-bhardwaj-55a5a93a9/)
